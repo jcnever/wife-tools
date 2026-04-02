@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老板娘专属算账神器</title>
+<style>
+  /* 这里是美化的“衣服”，主要是各种粉色和圆角 */
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background-color: #fff0f5; /* 浅浅的粉紫色背景 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.15); /* 淡淡的粉色阴影 */
+    text-align: center;
+    max-width: 320px;
+    width: 100%;
+  }
+  h1 {
+    color: #ff66a3;
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+  p.subtitle {
+    color: #a0a0a0;
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+  input {
+    width: 85%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #ffe6f0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+  input:focus {
+    border-color: #ff66a3; /* 点进去输入时框框变深粉色 */
+  }
+  button {
+    background: linear-gradient(45deg, #ff66a3, #ff99c2); /* 渐变色按钮 */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 102, 163, 0.3);
+  }
+  button:active {
+    transform: scale(0.98); /* 点击时微微缩小的动画效果 */
+  }
+  #result {
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff3385;
+    line-height: 1.5;
+  }
+  .small-text {
+    font-size: 14px;
+    color: #888;
+    font-weight: normal;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>✨ 老板娘进货神器 ✨</h1>
+    <p class="subtitle">算账这种小事，交给老公写的工具就好啦！</p>
+    
+    <input type="number" id="originalPrice" placeholder="💰 标签原价是多少？(如 12000)">
+    <input type="number" id="buyPrice" placeholder="🛍️ 今天你砍到了多少？(如 10000)">
+    
+    <button onclick="calculateDiscount()">🪄 魔法计算！看看这波几折</button>
+    
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // 这里是负责算数的“大脑”
+    function calculateDiscount() {
+      // 获取填入的数字
+      const original = parseFloat(document.getElementById('originalPrice').value);
+      const buy = parseFloat(document.getElementById('buyPrice').value);
+      const resultDiv = document.getElementById('result');
+
+      // 检查她有没有漏填或者填错
+      if (isNaN(original) || isNaN(buy) || original <= 0) {
+        resultDiv.innerHTML = "哎呀！老板娘，数字好像填错啦，再检查一下喔～ 🙈";
+        return;
+      }
+
+      // 计算折扣的公式：拿货价 ÷ 原价 × 10
+      let discount = (buy / original) * 10;
+      
+      // 保留两位小数，比如 8.33折
+      discount = Math.round(discount * 100) / 100;
+
+      // 判断结果并输出不同的俏皮话
+      if (discount >= 10) {
+         resultDiv.innerHTML = "拿货价高过原价啦？老板娘是不是被坑了！😱";
+      } else if (discount < 3) {
+         resultDiv.innerHTML = "🎉 相当于拿了 <span style='font-size:30px;'>" + discount + "</span> 折！<br><span class='small-text'>天呐！这简直是白菜价，老板娘进货太厉害了！🏆</span>";
+      } else {
+         resultDiv.innerHTML = "🎉 相当于拿了 <span style='font-size:30px;'>" + discount + "</span> 折！<br><span class='small-text'>这波进货稳赚，今晚加鸡腿！🍗</span>";
+      }
+    }
+  </script>
+
+</body>
+</html>
